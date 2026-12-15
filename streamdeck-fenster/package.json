@@ -1,0 +1,30 @@
+{
+  "name": "streamdeck-fenster",
+  "version": "1.0.0",
+  "description": "Stream-Deck-Plugin: alle Fenster per Taste minimieren (und wiederherstellen)",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w --watch.onEnd=\"streamdeck restart com.thebaconing.fenster\"",
+    "icons": "node scripts/make-icons.ts",
+    "validate": "streamdeck validate com.thebaconing.fenster.sdPlugin",
+    "pack": "npm run build && streamdeck pack com.thebaconing.fenster.sdPlugin"
+  },
+  "author": "thebaconing",
+  "type": "module",
+  "dependencies": {
+    "@elgato/streamdeck": "^3.0.8"
+  },
+  "devDependencies": {
+    "@elgato/cli": "^1.10.7",
+    "@rollup/plugin-commonjs": "^29.1.2",
+    "@rollup/plugin-node-resolve": "^15.3.1",
+    "@rollup/plugin-terser": "^1.1.0",
+    "@rollup/plugin-typescript": "^12.4.0",
+    "@tsconfig/node24": "^24.0.6",
+    "@types/node": "~24.1.0",
+    "rollup": "^4.71.0",
+    "tslib": "^2.9.1",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

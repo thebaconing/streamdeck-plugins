@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Wetter & Schneewarnung",
+	"Version": "0.1.0.0",
+	"Author": "thebaconing",
+	"Actions": [
+		{
+			"Name": "Wetter",
+			"UUID": "com.thebaconing.wetter.dial",
+			"Icon": "imgs/actions/wetter/icon",
+			"Tooltip": "Aktuelles Wetter, Vorhersage für morgen und Warnung, wenn morgens Schnee geräumt werden muss.",
+			"PropertyInspectorPath": "ui/wetter.html",
+			"Controllers": [
+				"Encoder"
+			],
+			"Encoder": {
+				"layout": "layouts/wetter.json",
+				"Icon": "imgs/actions/wetter/dial",
+				"TriggerDescription": {
+					"Rotate": "Ansicht wechseln",
+					"Push": "Aktualisieren",
+					"Touch": "Nächste Ansicht"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/wetter/dial"
+				}
+			]
+		}
+	],
+	"Category": "Wetter & Schneewarnung",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Zeigt das lokale Wetter auf einem Drehregler des Stream Deck + und warnt, wenn morgens Schnee geräumt werden muss. Daten: Open-Meteo.",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		},
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "enabled"
+	},
+	"UUID": "com.thebaconing.wetter"
+}

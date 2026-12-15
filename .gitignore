@@ -1,0 +1,13 @@
+# Abhängigkeiten und Build-Ausgaben
+node_modules/
+*.sdPlugin/bin/
+*.sdPlugin/logs/
+logs/
+helper/bin/
+helper/obj/
+
+# Installationspakete (werden als GitHub-Release veröffentlicht)
+*.streamDeckPlugin
+
+# Vorschau-Ausgaben
+vorschau/

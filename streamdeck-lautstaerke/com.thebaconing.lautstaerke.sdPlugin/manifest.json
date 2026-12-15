@@ -1,0 +1,76 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Lautstärke",
+	"Version": "0.1.0.0",
+	"Author": "thebaconing",
+	"Actions": [
+		{
+			"Name": "Lautstärke",
+			"UUID": "com.thebaconing.lautstaerke.dial",
+			"Icon": "imgs/actions/lautstaerke/icon",
+			"Tooltip": "Zeigt und steuert die Lautstärke des Windows-Standardgeräts. Drücken wechselt zwischen Ausgabe und Eingabe.",
+			"PropertyInspectorPath": "ui/lautstaerke.html",
+			"Controllers": [
+				"Encoder"
+			],
+			"Encoder": {
+				"layout": "layouts/lautstaerke.json",
+				"Icon": "imgs/actions/lautstaerke/dial",
+				"TriggerDescription": {
+					"Rotate": "Lautstärke",
+					"Push": "Ausgabe ↔ Eingabe",
+					"Touch": "Stumm an/aus"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/lautstaerke/dial"
+				}
+			]
+		},
+		{
+			"Name": "Audiogerät wählen",
+			"UUID": "com.thebaconing.lautstaerke.device",
+			"Icon": "imgs/actions/geraet/icon",
+			"Tooltip": "Wechselt das Windows-Standardgerät für Ausgabe oder Eingabe. Drücken wechselt zwischen Ausgabe und Eingabe.",
+			"PropertyInspectorPath": "ui/geraet.html",
+			"Controllers": [
+				"Encoder"
+			],
+			"Encoder": {
+				"layout": "layouts/lautstaerke.json",
+				"Icon": "imgs/actions/geraet/dial",
+				"TriggerDescription": {
+					"Rotate": "Gerät wählen",
+					"Push": "Ausgabe ↔ Eingabe",
+					"Touch": "Sofort übernehmen"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/geraet/dial"
+				}
+			]
+		}
+	],
+	"Category": "Lautstärke",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Zeigt die Lautstärke des aktuellen Windows-Ausgabegeräts auf einem Drehregler des Stream Deck + und steuert sie: drehen für lauter/leiser, drücken oder tippen zum Stummschalten. Folgt automatisch, wenn das Standardgerät in Windows gewechselt wird.",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "enabled"
+	},
+	"UUID": "com.thebaconing.lautstaerke"
+}

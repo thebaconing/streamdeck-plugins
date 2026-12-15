@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Uhr",
+	"Version": "0.1.0.0",
+	"Author": "thebaconing",
+	"Actions": [
+		{
+			"Name": "Uhr",
+			"UUID": "com.thebaconing.uhr.dial",
+			"Icon": "imgs/actions/uhr/icon",
+			"Tooltip": "Uhrzeit groß, darüber der Wochentag, darunter das Datum – in verschiedenen Schrift-Designs.",
+			"PropertyInspectorPath": "ui/uhr.html",
+			"Controllers": [
+				"Encoder"
+			],
+			"Encoder": {
+				"layout": "layouts/uhr.json",
+				"Icon": "imgs/actions/uhr/dial",
+				"TriggerDescription": {
+					"Rotate": "Design wechseln",
+					"Push": "Sekunden an/aus",
+					"Touch": "Nächstes Design"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/uhr/dial"
+				}
+			]
+		}
+	],
+	"Category": "Uhr",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Zeigt auf einem Drehregler des Stream Deck + die Uhrzeit groß in der Mitte, darüber die Wochentage mit markiertem heutigen Tag und darunter das Datum. Acht Schrift-Designs, per Drehen umschaltbar.",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		},
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "enabled"
+	},
+	"UUID": "com.thebaconing.uhr"
+}
