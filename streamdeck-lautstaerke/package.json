@@ -7,6 +7,7 @@
     "build:helper": "dotnet publish helper/AudioHelper.csproj -c Release -o com.thebaconing.lautstaerke.sdPlugin/bin/helper",
     "watch": "rollup -c -w --watch.onEnd=\"streamdeck restart com.thebaconing.lautstaerke\"",
     "icons": "node scripts/make-icons.ts",
+    "screenshots": "node scripts/screenshots.ts",
     "validate": "streamdeck validate com.thebaconing.lautstaerke.sdPlugin",
     "pack": "npm run build && streamdeck pack com.thebaconing.lautstaerke.sdPlugin"
   },

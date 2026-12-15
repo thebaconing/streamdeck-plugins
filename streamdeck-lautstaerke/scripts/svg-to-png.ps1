@@ -14,7 +14,7 @@ $edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$en
 if (-not $edge) { throw "Microsoft Edge nicht gefunden" }
 
 $svgPath = (Resolve-Path $Svg).Path
-$pngPath = [IO.Path]::GetFullPath((Join-Path (Get-Location) $Png))
+$pngPath = if ([IO.Path]::IsPathRooted($Png)) { [IO.Path]::GetFullPath($Png) } else { [IO.Path]::GetFullPath((Join-Path (Get-Location) $Png)) }
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ("svg2png-" + [guid]::NewGuid())
 New-Item -ItemType Directory $tmp | Out-Null
 try {

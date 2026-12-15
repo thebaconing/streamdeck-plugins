@@ -3,7 +3,13 @@
 Zeigt auf einem Drehregler des Stream Deck + die Uhrzeit groß in der Mitte, darüber die Wochentage als
 Anfangsbuchstaben (M D M D F S S, heute farbig markiert) und darunter das Datum als TT.MM.JJJJ.
 
+![Touchstreifen mit vier Uhren in den Designs Klar, Digital, Klassisch und Punktmatrix](docs/uhr.png)
+
 ## Designs
+
+![Alle acht Designs mit Sekunden](docs/uhr-designs.png)
+
+*Oben: Klar, Dünn, Technisch, Kräftig. Unten: Terminal, Klassisch, Digital, Punktmatrix.*
 
 | Design      | Schrift                                    | Standardfarbe |
 | ----------- | ------------------------------------------ | ------------- |
@@ -65,6 +71,7 @@ npm run watch        # neu bauen und Plugin bei Änderungen neu starten
 npm run validate     # Manifest/Layouts prüfen
 npm run pack         # .streamDeckPlugin-Datei erzeugen
 npm run icons        # SVG-Icons neu erzeugen
+npm run screenshots  # README-Bilder in docs/ neu erzeugen (Windows, Edge)
 node scripts/preview.ts vorschau   # alle Designs als SVG in den Ordner vorschau/
 ```
 

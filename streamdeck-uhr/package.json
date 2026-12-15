@@ -6,6 +6,7 @@
     "build": "rollup -c",
     "watch": "rollup -c -w --watch.onEnd=\"streamdeck restart com.thebaconing.uhr\"",
     "icons": "node scripts/make-icons.ts",
+    "screenshots": "node scripts/screenshots.ts",
     "validate": "streamdeck validate com.thebaconing.uhr.sdPlugin",
     "pack": "npm run build && streamdeck pack com.thebaconing.uhr.sdPlugin"
   },

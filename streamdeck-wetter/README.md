@@ -3,6 +3,11 @@
 Zeigt auf einem Drehregler des Stream Deck + das aktuelle Wetter, die Vorhersage für morgen und warnt,
 wenn bis zur eingestellten Räumzeit genug Neuschnee fällt.
 
+![Touchstreifen: Übersicht und Detail bei mildem Wetter, dann Übersicht und Detail mit roter Räumwarnung](docs/wetter.png)
+
+*Links ein milder Tag (Übersicht und Detail morgen), rechts dieselben Ansichten mit Räumwarnung bei 12 cm
+Neuschnee. Beispieldaten.*
+
 ## Ansichten
 
 - **Übersicht:** links aktuelle Temperatur mit Wettersymbol, rechts das Symbol für morgen mit Höchst-/Tiefstwert – bei Räumwarnung auf rotem (bzw. gelbem) Feld mit Schneeschaufel und Neuschneemenge.
@@ -64,6 +69,7 @@ npm run watch        # neu bauen und Plugin bei Änderungen neu starten
 npm run validate     # Manifest/Layouts prüfen
 npm run pack         # .streamDeckPlugin-Datei erzeugen
 npm run icons        # SVG-Icons aus src/icons.ts neu erzeugen
+npm run screenshots  # README-Bild docs/wetter.png aus Beispieldaten neu erzeugen (Windows, Edge)
 ```
 
 Aufbau: `src/weather.ts` (Open-Meteo-Abruf, Schneelogik), `src/render.ts` (SVG für den 200 × 100 Touchstreifen),

@@ -2,6 +2,8 @@
 
 Tasten-Aktion für das Stream Deck unter Windows: **Alle Fenster minimieren**.
 
+<img src="docs/taste.png" width="144" alt="Tastensymbol: zwei Fenster mit Pfeil nach unten auf eine Linie">
+
 Die Taste arbeitet genau wie **Win+D**: Drücken zeigt den Desktop, ein zweiter Druck holt die Fenster
 in ihrer vorherigen Anordnung und Reihenfolge zurück. Bei einem Fehler zeigt die Taste das Warnsymbol.
 
@@ -53,6 +55,7 @@ npm run watch        # TS neu bauen und Plugin bei Änderungen neu starten
 npm run validate     # Manifest prüfen
 npm run pack         # .streamDeckPlugin-Datei erzeugen
 npm run icons        # SVG-Icons aus src/icons.ts neu erzeugen
+npm run screenshots  # README-Bild docs/taste.png neu erzeugen (Windows, Edge)
 powershell -ExecutionPolicy Bypass -File scripts/svg-to-png.ps1 <svg> <png> <größe>   # PNG per Edge rendern
 ```
 

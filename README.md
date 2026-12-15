@@ -12,6 +12,26 @@ Vier eigene Plugins für das Elgato Stream Deck, auf Deutsch, ohne Konto und ohn
 Jeder Ordner ist ein eigenständiges Projekt mit eigener Anleitung: was das Plugin kann, wie es aufgebaut
 ist und wie man es baut.
 
+## So sieht es aus
+
+So erscheinen die Anzeigen auf dem Touchstreifen des Stream Deck +, mit Beispieldaten:
+
+### Lautstärke
+
+![Lautstärke-Regler für Lautsprecher und Mikrofon, Stummschaltung und Geräteauswahl](streamdeck-lautstaerke/docs/lautstaerke.png)
+
+### Uhr
+
+![Uhr in den Designs Klar, Digital, Klassisch und Punktmatrix](streamdeck-uhr/docs/uhr.png)
+
+### Wetter & Schneewarnung
+
+![Wetter bei mildem Wetter und mit roter Räumwarnung](streamdeck-wetter/docs/wetter.png)
+
+### Fenster
+
+<img src="streamdeck-fenster/docs/taste.png" width="96" alt="Tastensymbol Alle Fenster minimieren">
+
 ## Plugins ins Stream Deck bekommen
 
 ### Weg 1: Fertige Datei installieren (empfohlen)
@@ -90,7 +110,7 @@ Die Plugins liegen nach der Installation hier:
 
 Alle Plugins sind gleich aufgebaut (Stream Deck SDK v3, TypeScript, gebündelt mit Rollup):
 
-```
+```text
 streamdeck-<name>/
 ├── src/                          TypeScript-Quellen: plugin.ts (Einstieg), actions/ (Tasten/Regler), Darstellung
 ├── com.thebaconing.<name>.sdPlugin/
@@ -99,7 +119,8 @@ streamdeck-<name>/
 │   ├── layouts/                  Aufteilung des Touchstreifens (nur Stream Deck +)
 │   ├── ui/                       Einstellungsseite (Property Inspector)
 │   └── bin/                      Build-Ausgabe (wird nicht eingecheckt)
-├── scripts/                      Icon-Erzeugung und Hilfsskripte
+├── docs/                         Bilder für das README (npm run screenshots)
+├── scripts/                      Icon-Erzeugung, README-Bilder und Hilfsskripte
 ├── package.json                  npm-Befehle: build, watch, validate, pack, icons
 └── README.md                     Anleitung zum Plugin
 ```
@@ -114,6 +135,7 @@ Befehle in jedem Plugin-Ordner:
 | `npm run validate` | Manifest und Layouts prüfen |
 | `npm run pack` | installierbare `.streamDeckPlugin`-Datei erzeugen |
 | `npm run icons` | SVG-Symbole neu erzeugen |
+| `npm run screenshots` | README-Bilder in `docs/` neu erzeugen (Windows, benötigt Microsoft Edge) |
 
 ---
 

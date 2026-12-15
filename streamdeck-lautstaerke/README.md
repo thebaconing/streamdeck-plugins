@@ -2,6 +2,11 @@
 
 Zwei Drehregler-Aktionen für das Stream Deck + unter Windows:
 
+![Touchstreifen mit vier Reglern: Lautsprecher 45 %, Mikrofon 80 %, Lautsprecher stumm, Gerät wählen mit Kopfhörer](docs/lautstaerke.png)
+
+*Von links: Lautstärke der Ausgabe, Lautstärke des Mikrofons, Ausgabe stummgeschaltet, Audiogerät wählen
+(Kopfhörer ausgewählt, wird gleich übernommen).*
+
 ## Lautstärke
 
 Zeigt Gerät, Lautstärke in Prozent und einen Balken des aktuellen Windows-Standardgeräts – wahlweise
@@ -90,6 +95,7 @@ npm run watch        # TS neu bauen und Plugin bei Änderungen neu starten
 npm run validate     # Manifest/Layouts prüfen
 npm run pack         # .streamDeckPlugin-Datei erzeugen
 npm run icons        # SVG-Icons aus src/icons.ts neu erzeugen
+npm run screenshots  # README-Bild docs/lautstaerke.png aus Beispieldaten neu erzeugen (Windows, Edge)
 powershell -File scripts/svg-to-png.ps1 <svg> <png> <größe>   # Marketplace-PNG per Edge rendern
 ```
 
