@@ -1,17 +1,18 @@
 /**
- * Symbole als SVG-Fragmente (Koordinatensystem 48 × 48, skaliert auf size) und Farben.
+ * Symbole als SVG-Fragmente (Koordinatensystem 48 × 48, skaliert auf size) und Farben (Smaragd-Designvorgabe v0.3, Dark).
  * Ohne Imports, damit scripts/make-icons.ts sie direkt mit Node laden kann.
  */
 export const COLORS = {
-	bg: "#16181d",
-	text: "#f2f2f2",
-	dim: "#9aa3ad",
-	faint: "#4a505a",
-	track: "#2c3038",
-	output: "#4aa3ff",
-	input: "#3fc98a",
-	muted: "#ff5a5a",
-	mutedBar: "#5b616b",
+	bg: "#10140B",
+	text: "#EDE6D6",
+	dim: "#C5C8B5",
+	faint: "#44483A",
+	track: "#31382A",
+	/** Ausgabe in primary, Eingabe in Messing (tertiary) */
+	output: "#A6CF6B",
+	input: "#E2BE6A",
+	muted: "#FFB4AB",
+	mutedBar: "#8F9281",
 };
 
 /** Lautsprecher; level 0–3 = Anzahl Schallwellen, muted zeichnet ein rotes Kreuz statt Wellen. */

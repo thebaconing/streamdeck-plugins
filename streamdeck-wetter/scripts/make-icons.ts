@@ -13,7 +13,8 @@ writeFileSync(`${dir}/plugin/category-icon.svg`, svg(28, mono));
 
 // Regler-/Marketplace-Icon: farbig auf dunklem Grund.
 const colored = icon("partly", 4, 2, 40) ;
-const bg = `<rect width="48" height="48" rx="8" fill="#16181d"/>`;
-writeFileSync(`${dir}/actions/wetter/dial.svg`, svg(144, colored + icon("snow", 26, 28, 18, "#7fc4ff"), bg));
-writeFileSync(`${dir}/plugin/marketplace.svg`, svg(288, colored + icon("snow", 26, 28, 18, "#7fc4ff"), bg));
+// Grund und Radius nach der Smaragd-Designvorgabe (background, 2 dp).
+const bg = `<rect width="48" height="48" rx="2" fill="#10140B"/>`;
+writeFileSync(`${dir}/actions/wetter/dial.svg`, svg(144, colored + icon("snow", 26, 28, 18, "#7FB8E8"), bg));
+writeFileSync(`${dir}/plugin/marketplace.svg`, svg(288, colored + icon("snow", 26, 28, 18, "#7FB8E8"), bg));
 console.log("Icons geschrieben");

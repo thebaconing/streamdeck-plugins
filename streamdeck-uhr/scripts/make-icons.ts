@@ -6,7 +6,7 @@ import { COLORS } from "../src/render.ts";
 const dir = "com.thebaconing.uhr.sdPlugin/imgs";
 const svg = (size: number, inner: string, bg = "") =>
 	`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 48 48">${bg}${inner}</svg>`;
-const bg = `<rect width="48" height="48" rx="8" fill="${COLORS.bg}"/>`;
+const bg = `<rect width="48" height="48" rx="2" fill="${COLORS.bg}"/>`;
 
 /** Ziffernblatt mit Zeigern auf 10:10, darunter ein Kalenderstreifen. */
 function clock(color: string, accent = color): string {

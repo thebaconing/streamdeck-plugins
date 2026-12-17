@@ -5,7 +5,7 @@ import { COLORS, minimizeWindows } from "../src/icons.ts";
 const dir = "com.thebaconing.fenster.sdPlugin/imgs";
 const svg = (size: number, inner: string, bg = "") =>
 	`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 48 48">${bg}${inner}</svg>`;
-const bg = `<rect width="48" height="48" rx="8" fill="${COLORS.bg}"/>`;
+const bg = `<rect width="48" height="48" rx="2" fill="${COLORS.bg}"/>`;
 // Etwas Rand, damit das Symbol auf der Taste nicht am Rand klebt.
 const inset = (inner: string, pad = 6) => `<g transform="translate(${pad} ${pad}) scale(${(48 - 2 * pad) / 48})">${inner}</g>`;
 for (const d of ["actions/minimieren", "plugin"]) mkdirSync(`${dir}/${d}`, { recursive: true });

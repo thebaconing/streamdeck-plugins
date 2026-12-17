@@ -2,29 +2,34 @@
  * Zeichnet die Uhr für den Touchstreifen (200 × 100 px) als SVG.
  * Oben die Wochentage als Anfangsbuchstaben (heute markiert), mittig groß die Uhrzeit, unten TT.MM.JJJJ.
  * Ohne Imports, damit scripts/make-icons.ts und scripts/preview.ts sie direkt mit Node laden können.
- * Rahmen, Farben und text()-Helfer aus streamdeck-wetter/src/render.ts übernommen.
+ * Rahmen und text()-Helfer aus streamdeck-wetter/src/render.ts übernommen; Farben und Schriften nach der Smaragd-Designvorgabe v0.3.
  */
 const W = 200;
 const H = 100;
-const FONT = "Segoe UI, Arial, sans-serif";
+// Smaragd-Schriften; dahinter Windows-Schriften, falls sie nicht installiert sind.
+const FONT = "Public Sans, Segoe UI, Arial, sans-serif";
+const HEAD = "Chakra Petch, Bahnschrift, Segoe UI, sans-serif";
+const MONO = "Space Mono, Consolas, monospace";
 
 export const COLORS = {
-	bg: "#16181d",
-	text: "#f2f2f2",
-	dim: "#9aa3ad",
-	faint: "#5c636c",
-	accent: "#4aa3ff",
+	bg: "#10140B",
+	text: "#EDE6D6",
+	dim: "#C5C8B5",
+	faint: "#8F9281",
+	accent: "#A6CF6B",
 };
 
 /** Auswählbare Akzentfarben (Einstellung „Farbe“); "auto" nimmt die Farbe des Designs. */
 export const ACCENTS: Record<string, string> = {
+	smaragd: "#A6CF6B",
+	messing: "#E2BE6A",
 	blau: "#4aa3ff",
 	gruen: "#39e07a",
 	tuerkis: "#2ee6d6",
 	orange: "#ffa53d",
 	rot: "#ff5a5a",
 	lila: "#b58cff",
-	weiss: "#f2f2f2",
+	weiss: "#EDE6D6",
 };
 
 type FontDesign = {
@@ -46,12 +51,12 @@ type ShapeDesign<K extends string> = { id: string; name: string; kind: K; accent
 export type Design = FontDesign | ShapeDesign<"segment"> | ShapeDesign<"dots">;
 
 export const DESIGNS: Design[] = [
-	{ id: "klar", name: "Klar", kind: "font", family: "Segoe UI Semibold, Segoe UI, Arial, sans-serif", weight: 600, size: 54, sizeSec: 42, digitHeight: 0.7, accent: ACCENTS.blau, coloredTime: false },
-	{ id: "duenn", name: "Dünn", kind: "font", family: "Segoe UI Light, Segoe UI, Arial, sans-serif", weight: 300, size: 58, sizeSec: 44, digitHeight: 0.7, accent: ACCENTS.blau, coloredTime: false },
-	{ id: "technisch", name: "Technisch", kind: "font", family: "Bahnschrift, DIN Alternate, Arial Narrow, sans-serif", weight: 600, size: 58, sizeSec: 46, digitHeight: 0.7, accent: ACCENTS.orange, coloredTime: false },
+	{ id: "klar", name: "Klar", kind: "font", family: HEAD, weight: 700, size: 56, sizeSec: 44, digitHeight: 0.7, accent: ACCENTS.smaragd, coloredTime: false },
+	{ id: "duenn", name: "Dünn", kind: "font", family: "Segoe UI Light, Segoe UI, Arial, sans-serif", weight: 300, size: 58, sizeSec: 44, digitHeight: 0.7, accent: ACCENTS.smaragd, coloredTime: false },
+	{ id: "technisch", name: "Technisch", kind: "font", family: "Bahnschrift, DIN Alternate, Arial Narrow, sans-serif", weight: 600, size: 58, sizeSec: 46, digitHeight: 0.7, accent: ACCENTS.messing, coloredTime: false },
 	{ id: "kraeftig", name: "Kräftig", kind: "font", family: "Impact, Arial Black, sans-serif", weight: 400, size: 60, sizeSec: 48, digitHeight: 0.78, accent: ACCENTS.rot, coloredTime: false },
 	{ id: "terminal", name: "Terminal", kind: "font", family: "Consolas, Cascadia Mono, Menlo, monospace", weight: 700, size: 52, sizeSec: 38, digitHeight: 0.64, accent: ACCENTS.gruen, coloredTime: true },
-	{ id: "klassisch", name: "Klassisch", kind: "font", family: "Cambria, Times New Roman, serif", weight: 400, size: 56, sizeSec: 44, digitHeight: 0.66, accent: "#f0c987", coloredTime: true },
+	{ id: "klassisch", name: "Klassisch", kind: "font", family: "Cambria, Times New Roman, serif", weight: 400, size: 56, sizeSec: 44, digitHeight: 0.66, accent: ACCENTS.messing, coloredTime: true },
 	{ id: "digital", name: "Digital", kind: "segment", accent: ACCENTS.gruen, coloredTime: true },
 	{ id: "punkte", name: "Punktmatrix", kind: "dots", accent: ACCENTS.orange, coloredTime: true },
 ];
@@ -104,10 +109,10 @@ export function renderClock(now: Date, opts: ClockOptions): string {
 	const today = (now.getDay() + 6) % 7;
 	const week = WEEKDAYS.map((letter, i) => {
 		const cx = W / 2 + (i - 3) * 21;
-		if (i !== today) return text(cx, 16, letter, 11, { fill: COLORS.faint, weight: 600, anchor: "middle" });
+		if (i !== today) return text(cx, 16, letter, 11, { fill: COLORS.faint, weight: 600, anchor: "middle", family: HEAD });
 		return (
-			`<rect x="${cx - 8.5}" y="4" width="17" height="15" rx="4" fill="${accent}"/>` +
-			text(cx, 16, letter, 11, { fill: COLORS.bg, weight: 700, anchor: "middle" })
+			`<rect x="${cx - 8.5}" y="4" width="17" height="15" rx="2" fill="${accent}"/>` +
+			text(cx, 16, letter, 11, { fill: COLORS.bg, weight: 700, anchor: "middle", family: HEAD })
 		);
 	}).join("");
 
@@ -127,11 +132,12 @@ export function renderClock(now: Date, opts: ClockOptions): string {
 	}
 
 	const bottom = opts.note
-		? text(W / 2, 94, opts.note, 13, { fill: accent, weight: 600, anchor: "middle" })
+		? text(W / 2, 94, opts.note, 13, { fill: accent, weight: 600, anchor: "middle", family: HEAD })
 		: text(W / 2, 94, `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}`, 13, {
 				fill: COLORS.dim,
-				weight: 600,
+				weight: 400,
 				anchor: "middle",
+				family: MONO,
 			});
 
 	return frame(week + clock + bottom);
@@ -172,8 +178,8 @@ function segmentTime(time: string, cy: number, color: string): string {
 		out += c === ":" ? segmentColon(x, y, cw, dh, t, color) : segmentDigit(x, y, dw, dh, t, SEGMENTS[c] ?? "", color);
 		x += widths[i]! + gap;
 	});
-	// Leicht kursiv wie eine echte LED-Anzeige.
-	return `<g transform="translate(${W / 2} ${cy}) skewX(-7) translate(${-W / 2} ${-cy})">${out}</g>`;
+	// Gerade, nicht kursiv (kantige Linie der Smaragd-Vorgabe).
+	return out;
 }
 
 function segmentDigit(x: number, y: number, w: number, h: number, t: number, on: string, color: string): string {
