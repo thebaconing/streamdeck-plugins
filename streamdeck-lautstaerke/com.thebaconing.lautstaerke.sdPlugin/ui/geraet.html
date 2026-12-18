@@ -32,10 +32,44 @@
 			</sdpi-select>
 		</sdpi-item>
 
+		<sdpi-item label="Lauflicht">
+			<sdpi-select setting="effect" default="zufall">
+				<option value="zufall">Zufall (alle Muster)</option>
+				<option value="funke">Funke</option>
+				<option value="ekg">EKG</option>
+				<option value="radar">Radar</option>
+				<option value="flex">Flexfunken</option>
+				<option value="schuss">Pistolenschuss</option>
+				<option value="aus">Aus</option>
+			</sdpi-select>
+		</sdpi-item>
+
+		<sdpi-item label="Häufigkeit">
+			<sdpi-select setting="interval" default="10">
+				<option value="5">alle 5 Sekunden</option>
+				<option value="10">alle 10 Sekunden</option>
+				<option value="15">alle 15 Sekunden</option>
+				<option value="30">alle 30 Sekunden</option>
+				<option value="60">jede Minute</option>
+			</sdpi-select>
+		</sdpi-item>
+
+		<sdpi-item label="Position">
+			<sdpi-select setting="position" default="auto">
+				<option value="auto">automatisch (Spalte am Gerät)</option>
+				<option value="1">1 – ganz links</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4 – ganz rechts</option>
+			</sdpi-select>
+		</sdpi-item>
+
 		<p class="hint">
 			Regler drehen: durch die aktiven Geräte blättern · Regler drücken: zwischen Ausgabe und Eingabe wechseln ·
 			Display tippen: angezeigtes Gerät sofort übernehmen.<br />
-			Das Gerät wird in Windows als Standardgerät gesetzt (wie „Als Standard festlegen“ in den Soundeinstellungen).
+			Das Gerät wird in Windows als Standardgerät gesetzt (wie „Als Standard festlegen“ in den Soundeinstellungen).<br />
+			Das Lauflicht wandert in der gewählten Häufigkeit über alle Regler in der Reihe (Lautstärke, Gerät, Uhr, Wetter), jedes Mal mit einem anderen Muster.
+			Bei allen Reglern denselben Effekt und dieselbe Häufigkeit wählen und unter „Position“ den Platz in der Reihe angeben.
 		</p>
 
 		<p class="copy">

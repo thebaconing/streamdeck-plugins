@@ -61,6 +61,9 @@ function levelColor(d: WeatherData): string | null {
 	return d.snow.level === "warn" ? COLORS.warn : d.snow.level === "maybe" ? COLORS.maybe : null;
 }
 
+/** Zahlen als Ziele für das Radar-Lauflicht markieren (siehe lauflicht.ts). */
+const ziel = (svg: string) => `<!--ziel-->${svg}<!--/ziel-->`;
+
 export function renderPage(d: WeatherData, page: number): string {
 	return page === 1 ? renderDetail(d) : renderOverview(d);
 }
@@ -76,19 +79,19 @@ function renderOverview(d: WeatherData): string {
 	const left =
 		text(8, 17, clip(d.location, 15), 12, { fill: COLORS.dim, family: HEAD }) +
 		icon(now.icon, 4, 26, 44, undefined, !c.isDay) +
-		text(114, 62, deg(c.temp), 32, { weight: 700, anchor: "end", family: HEAD }) +
-		text(8, 88, `gefühlt ${deg(c.feels)}`, 11, { fill: COLORS.dim });
+		ziel(text(114, 62, deg(c.temp), 32, { weight: 700, anchor: "end", family: HEAD })) +
+		ziel(text(8, 88, `gefühlt ${deg(c.feels)}`, 11, { fill: COLORS.dim }));
 
 	const right = warnColor
 		? `<rect x="122" y="18" width="74" height="78" rx="2" fill="${warnColor}"/>` +
 			text(126, 15, heading, 12, { fill: COLORS.dim, weight: 600, family: HEAD }) +
 			icon(tom.icon, 124, 20, 28) +
 			shovel(146, 18, 50) +
-			text(159, 76, `${deg(d.tomorrow.max)} / ${deg(d.tomorrow.min)}`, 11, { anchor: "middle", fill: COLORS.text, family: HEAD }) +
-			text(159, 91, `${num(d.snow.totalCm)} cm`, 13, { anchor: "middle", weight: 700, fill: COLORS.text, family: MONO })
+			ziel(text(159, 76, `${deg(d.tomorrow.max)} / ${deg(d.tomorrow.min)}`, 11, { anchor: "middle", fill: COLORS.text, family: HEAD })) +
+			ziel(text(159, 91, `${num(d.snow.totalCm)} cm`, 13, { anchor: "middle", weight: 700, fill: COLORS.text, family: MONO }))
 		: text(126, 15, heading, 12, { fill: COLORS.dim, weight: 600, family: HEAD }) +
 			icon(tom.icon, 136, 24, 46) +
-			text(159, 88, `${deg(d.tomorrow.max)} / ${deg(d.tomorrow.min)}`, 14, { anchor: "middle", weight: 700, family: HEAD });
+			ziel(text(159, 88, `${deg(d.tomorrow.max)} / ${deg(d.tomorrow.min)}`, 14, { anchor: "middle", weight: 700, family: HEAD }));
 
 	const divider = `<line x1="120" y1="6" x2="120" y2="94" stroke="${COLORS.line}" stroke-width="1"/>`;
 	return frame(left + divider + right, { page: 0 });
@@ -119,9 +122,9 @@ function renderDetail(d: WeatherData): string {
 		(warnColor ? shovel(2, 0, 26) : "") +
 		text(titleX, 18, title, s.level === "maybe" ? 12 : 13, { weight: 700, fill: warnColor ? COLORS.text : COLORS.dim, family: HEAD }) +
 		icon(desc.icon, 4, 24, 46) +
-		text(196, 50, `${deg(t.max)} / ${deg(t.min)}`, 26, { weight: 700, anchor: "end", family: HEAD }) +
+		ziel(text(196, 50, `${deg(t.max)} / ${deg(t.min)}`, 26, { weight: 700, anchor: "end", family: HEAD })) +
 		text(196, 67, desc.text, 12, { anchor: "end" }) +
-		text(8, 82, `Regen ${Math.round(t.precipProb)}% · ${num(t.precipMm)} mm · Wind ${Math.round(t.windMax)} km/h`, 10, { fill: fg }) +
+		ziel(text(8, 82, `Regen ${Math.round(t.precipProb)}% · ${num(t.precipMm)} mm · Wind ${Math.round(t.windMax)} km/h`, 10, { fill: fg })) +
 		text(8, 95, snowLine, 9.5, { fill: warnColor ? COLORS.text : s.totalCm > 0 ? COLORS.text : COLORS.ok, weight: warnColor ? 700 : 400 });
 
 	return frame(body, { bg: warnColor ?? undefined, page: 1 });

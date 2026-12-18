@@ -10,18 +10,27 @@ import streamDeck, {
 	type WillDisappearEvent,
 } from "@elgato/streamdeck";
 
-import { PAGE_COUNT, renderMessage, renderPage, toDataUrl } from "../render.js";
+import { columnOf, parseEffect, parseInterval } from "../lauflicht.js";
+import { PAGE_COUNT, renderMessage, renderPage } from "../render.js";
 import { fetchWeather, geocode, type WeatherData } from "../weather.js";
+import { Painter } from "./painter.js";
 
 type Settings = {
 	city?: string;
 	threshold?: string | number;
 	clearHour?: string | number;
+	/** Lauflicht über alle Regler: "zufall" (Standard), "funke", "ekg", "radar", "flex" oder "aus" */
+	effect?: string;
+	/** Platz in der Reihe "1"–"4"; ohne Angabe die Spalte am Gerät */
+	position?: string;
+	/** Abstand der Durchläufe in Sekunden ("5", "10", "15", "30", "60") */
+	interval?: string;
 };
 
 type Instance = {
 	action: DialAction<Settings>;
 	settings: Settings;
+	painter: Painter;
 	page: number;
 	data?: WeatherData;
 	timer?: NodeJS.Timeout;
@@ -36,8 +45,9 @@ export class WeatherDial extends SingletonAction<Settings> {
 
 	override async onWillAppear(ev: WillAppearEvent<Settings>): Promise<void> {
 		if (!ev.action.isDial()) return;
-		const inst: Instance = { action: ev.action, settings: ev.payload.settings, page: 0 };
+		const inst: Instance = { action: ev.action, settings: ev.payload.settings, painter: new Painter(ev.action), page: 0 };
 		this.instances.set(ev.action.id, inst);
+		inst.painter.setEffect(parseEffect(inst.settings.effect), columnOf(inst.settings.position, inst.action.coordinates.column), parseInterval(inst.settings.interval));
 		inst.timer = setInterval(() => void this.refresh(inst), REFRESH_MS);
 		await this.refresh(inst);
 	}
@@ -45,6 +55,7 @@ export class WeatherDial extends SingletonAction<Settings> {
 	override onWillDisappear(ev: WillDisappearEvent<Settings>): void {
 		const inst = this.instances.get(ev.action.id);
 		if (inst?.timer) clearInterval(inst.timer);
+		inst?.painter.dispose();
 		this.instances.delete(ev.action.id);
 	}
 
@@ -52,6 +63,7 @@ export class WeatherDial extends SingletonAction<Settings> {
 		const inst = this.instances.get(ev.action.id);
 		if (!inst) return;
 		inst.settings = ev.payload.settings;
+		inst.painter.setEffect(parseEffect(inst.settings.effect), columnOf(inst.settings.position, inst.action.coordinates.column), parseInterval(inst.settings.interval));
 		await this.refresh(inst);
 	}
 
@@ -117,7 +129,7 @@ export class WeatherDial extends SingletonAction<Settings> {
 	}
 
 	private async show(inst: Instance, svg: string): Promise<void> {
-		await inst.action.setFeedback({ canvas: toDataUrl(svg) });
+		inst.painter.paint(svg);
 	}
 }
 

@@ -99,6 +99,8 @@ function frame(body: string): string {
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
+/** Zahlen als Ziele für das Radar-Lauflicht markieren (siehe lauflicht.ts). */
+const ziel = (svg: string) => `<!--ziel-->${svg}<!--/ziel-->`;
 
 export function renderClock(now: Date, opts: ClockOptions): string {
 	const { design } = opts;
@@ -140,7 +142,7 @@ export function renderClock(now: Date, opts: ClockOptions): string {
 				family: MONO,
 			});
 
-	return frame(week + clock + bottom);
+	return frame(week + ziel(clock) + (opts.note ? bottom : ziel(bottom)));
 }
 
 // ---- Siebensegment ------------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-﻿import {
+import {
 	action,
 	type DialAction,
 	type DialDownEvent,
@@ -12,12 +12,19 @@
 
 import { audio, type Flow, otherFlow } from "../audio.js";
 import { renderVolume } from "../render.js";
+import { columnOf, parseEffect, parseInterval } from "../lauflicht.js";
 import { Painter } from "./painter.js";
 
 type Settings = {
 	flow?: Flow;
 	/** Schrittweite in Prozent je Rasterstufe */
 	step?: string | number;
+	/** Lauflicht über alle Regler: "zufall" (Standard), "funke", "ekg", "radar", "flex" oder "aus" */
+	effect?: string;
+	/** Platz in der Reihe "1"–"4"; ohne Angabe die Spalte am Gerät */
+	position?: string;
+	/** Abstand der Durchläufe in Sekunden ("5", "10", "15", "30", "60") */
+	interval?: string;
 };
 
 type Instance = {
@@ -41,11 +48,14 @@ export class VolumeDial extends SingletonAction<Settings> {
 			unsubscribe: () => {},
 		};
 		this.instances.set(ev.action.id, inst);
+		inst.painter.setEffect(parseEffect(inst.settings.effect), columnOf(inst.settings.position, inst.action.coordinates.column), parseInterval(inst.settings.interval));
 		inst.unsubscribe = audio.subscribe(() => this.draw(inst));
 	}
 
 	override onWillDisappear(ev: WillDisappearEvent<Settings>): void {
-		this.instances.get(ev.action.id)?.unsubscribe();
+		const inst = this.instances.get(ev.action.id);
+		inst?.unsubscribe();
+		inst?.painter.dispose();
 		this.instances.delete(ev.action.id);
 	}
 
@@ -53,6 +63,7 @@ export class VolumeDial extends SingletonAction<Settings> {
 		const inst = this.instances.get(ev.action.id);
 		if (!inst) return;
 		inst.settings = ev.payload.settings;
+		inst.painter.setEffect(parseEffect(inst.settings.effect), columnOf(inst.settings.position, inst.action.coordinates.column), parseInterval(inst.settings.interval));
 		this.draw(inst);
 	}
 

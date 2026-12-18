@@ -1,4 +1,4 @@
-﻿import {
+import {
 	action,
 	type DialAction,
 	type DialDownEvent,
@@ -12,12 +12,19 @@
 
 import { audio, type Flow, otherFlow } from "../audio.js";
 import { renderPicker } from "../render.js";
+import { columnOf, parseEffect, parseInterval } from "../lauflicht.js";
 import { Painter } from "./painter.js";
 
 type Settings = {
 	flow?: Flow;
 	/** Wartezeit nach dem letzten Drehen in ms, bevor gewechselt wird; "manual" = nur per Tippen */
 	applyDelay?: string;
+	/** Lauflicht über alle Regler: "zufall" (Standard), "funke", "ekg", "radar", "flex" oder "aus" */
+	effect?: string;
+	/** Platz in der Reihe "1"–"4"; ohne Angabe die Spalte am Gerät */
+	position?: string;
+	/** Abstand der Durchläufe in Sekunden ("5", "10", "15", "30", "60") */
+	interval?: string;
 };
 
 type Instance = {
@@ -46,6 +53,7 @@ export class DeviceDial extends SingletonAction<Settings> {
 			unsubscribe: () => {},
 		};
 		this.instances.set(ev.action.id, inst);
+		inst.painter.setEffect(parseEffect(inst.settings.effect), columnOf(inst.settings.position, inst.action.coordinates.column), parseInterval(inst.settings.interval));
 		inst.unsubscribe = audio.subscribe(() => this.onAudio(inst));
 	}
 
@@ -54,6 +62,7 @@ export class DeviceDial extends SingletonAction<Settings> {
 		if (!inst) return;
 		this.reset(inst);
 		inst.unsubscribe();
+		inst.painter.dispose();
 		this.instances.delete(ev.action.id);
 	}
 
@@ -63,6 +72,7 @@ export class DeviceDial extends SingletonAction<Settings> {
 		const flowChanged = flowOf(inst.settings) !== flowOf(ev.payload.settings);
 		inst.settings = ev.payload.settings;
 		if (flowChanged) this.reset(inst);
+		inst.painter.setEffect(parseEffect(inst.settings.effect), columnOf(inst.settings.position, inst.action.coordinates.column), parseInterval(inst.settings.interval));
 		this.draw(inst);
 	}
 

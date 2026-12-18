@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Zeichnet die Anzeigen für den Touchstreifen (200 × 100 px) als SVG.
  * Grundgerüst (frame/text/esc/clip/wrap/toDataUrl/renderMessage) aus streamdeck-wetter/src/render.ts übernommen.
  */
@@ -12,6 +12,9 @@ const FONT = "Public Sans, Segoe UI, Arial, sans-serif";
 const HEAD = "Chakra Petch, Bahnschrift, Segoe UI, sans-serif";
 const MONO = "Space Mono, Consolas, monospace";
 
+
+/** Zahlen als Ziele für das Radar-Lauflicht markieren (siehe lauflicht.ts). */
+const ziel = (svg: string) => `<!--ziel-->${svg}<!--/ziel-->`;
 
 const flowColor = (f: Flow) => (f === "output" ? COLORS.output : COLORS.input);
 
@@ -100,7 +103,7 @@ export function renderVolume(state: AudioState, flow: Flow): string {
 		`<g clip-path="url(#b)"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="${COLORS.track}"/>` +
 		`<rect x="${bx}" y="${by}" width="${fill}" height="${bh}" fill="${muted ? COLORS.mutedBar : accent}"/>${marks}</g>`;
 
-	return frame(head + icon + mutedLabel + value + bar);
+	return frame(head + icon + mutedLabel + ziel(value) + bar);
 }
 
 // ---- Geräteauswahl ------------------------------------------------------------------------------
@@ -135,7 +138,7 @@ export function renderPicker(state: AudioState, view: PickerView | null): string
 	const dev = devices[index]!;
 	const isDefault = dev.id === defaultId;
 
-	const head = header("Gerät wählen", COLORS.dim) + text(194, 16, `${index + 1}/${devices.length}`, 11, { fill: COLORS.dim, anchor: "end", family: MONO });
+	const head = header("Gerät wählen", COLORS.dim) + ziel(text(194, 16, `${index + 1}/${devices.length}`, 11, { fill: COLORS.dim, anchor: "end", family: MONO }));
 	const icon = flowIcon(flow, 6, 26, 38, { level: 2, color: isDefault ? accent : COLORS.text });
 	const name = text(52, 44, clip(dev.name, 18), 16, { weight: 600, family: HEAD });
 	const detail = text(52, 60, clip(dev.detail || " ", 25), 11, { fill: COLORS.dim });

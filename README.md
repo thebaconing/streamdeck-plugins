@@ -28,6 +28,23 @@ So erscheinen die Anzeigen auf dem Touchstreifen des Stream Deck +, mit Beispiel
 
 ![Wetter bei mildem Wetter und mit roter Räumwarnung](streamdeck-wetter/docs/wetter.png)
 
+### Lauflicht über alle Regler
+
+Liegen Lautstärke, Gerät, Uhr und Wetter nebeneinander, wandert regelmäßig ein Effekt von links nach
+rechts über den ganzen Touchstreifen: **Funke** (glühender Punkt mit Funkenregen an der Ober- oder Unterkante),
+**EKG** (Herzschlag-Kurve), **Radar** (Abtaststrahl, hinter dem die Zahlen wie Ziele aufleuchten) oder
+**Flexfunken** (Funken sprühen wie beim Trennschleifen von links unten in Bögen nach rechts) oder **Pistolenschuss**
+(Mündungsfeuer am linken Rand, die Kugel fliegt in Zeitlupe und schießt Löcher in die Zahlen). Jeder Durchlauf bekommt ein
+zufälliges Muster mit anderer Farbe, anderem Tempo und anderer Form, manchmal auch doppelt. Einstellbar bei jedem Regler:
+
+- **Lauflicht:** Zufall (alle Muster), nur Funke, EKG, Radar, Flexfunken oder Pistolenschuss, oder aus – bei allen Reglern gleich wählen.
+- **Häufigkeit:** alle 5, 10 (Standard), 15 oder 30 Sekunden oder jede Minute – ebenfalls bei allen gleich.
+- **Position:** Platz des Reglers in der Reihe (1 = ganz links bis 4); „automatisch“ nimmt die Spalte am Gerät.
+
+Die Plugins sprechen dabei nicht miteinander: Jedes rechnet die Position des Effekts und das Muster aus der
+Systemuhr und zeichnet nur den Ausschnitt seiner Position. Der gemeinsame Code steht in `src/lauflicht.ts`
+(in Lautstärke, Uhr und Wetter identisch).
+
 ### Fenster
 
 <img src="streamdeck-fenster/docs/taste.png" width="96" alt="Tastensymbol Alle Fenster minimieren">

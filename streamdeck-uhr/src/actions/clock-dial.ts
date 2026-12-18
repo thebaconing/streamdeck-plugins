@@ -11,6 +11,7 @@ import {
 } from "@elgato/streamdeck";
 
 import { DESIGNS, findDesign, renderClock } from "../render.js";
+import { columnOf, parseEffect, parseInterval } from "../lauflicht.js";
 import { Painter } from "./painter.js";
 
 type Settings = {
@@ -18,6 +19,12 @@ type Settings = {
 	/** ACCENTS-Schlüssel oder "auto" */
 	color?: string;
 	seconds?: boolean;
+	/** Lauflicht über alle Regler: "zufall" (Standard), "funke", "ekg", "radar", "flex" oder "aus" */
+	effect?: string;
+	/** Platz in der Reihe "1"–"4"; ohne Angabe die Spalte am Gerät */
+	position?: string;
+	/** Abstand der Durchläufe in Sekunden ("5", "10", "15", "30", "60") */
+	interval?: string;
 };
 
 type Instance = {
@@ -40,11 +47,13 @@ export class ClockDial extends SingletonAction<Settings> {
 		if (!ev.action.isDial()) return;
 		const inst: Instance = { action: ev.action, settings: ev.payload.settings, painter: new Painter(ev.action) };
 		this.instances.set(ev.action.id, inst);
+		inst.painter.setEffect(parseEffect(inst.settings.effect), columnOf(inst.settings.position, inst.action.coordinates.column), parseInterval(inst.settings.interval));
 		this.draw(inst);
 		this.schedule();
 	}
 
 	override onWillDisappear(ev: WillDisappearEvent<Settings>): void {
+		this.instances.get(ev.action.id)?.painter.dispose();
 		this.instances.delete(ev.action.id);
 		if (this.instances.size === 0 && this.timer) {
 			clearTimeout(this.timer);
@@ -56,6 +65,7 @@ export class ClockDial extends SingletonAction<Settings> {
 		const inst = this.instances.get(ev.action.id);
 		if (!inst) return;
 		inst.settings = ev.payload.settings;
+		inst.painter.setEffect(parseEffect(inst.settings.effect), columnOf(inst.settings.position, inst.action.coordinates.column), parseInterval(inst.settings.interval));
 		this.draw(inst);
 	}
 
